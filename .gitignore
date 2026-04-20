@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+.wrangler/
+dist/
+.DS_Store
+*.swp
+.playwright-mcp/
+*.png
+*.log

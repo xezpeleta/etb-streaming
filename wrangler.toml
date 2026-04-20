@@ -1,0 +1,15 @@
+name = "etbon-hls-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-04-18"
+
+[placement]
+# Try to run Worker near Madrid (Spain).
+region = "gcp:europe-southwest1"
+
+[vars]
+# Comma-separated allowlist. Leave empty to allow any host.
+ALLOWED_HOSTS = "cdn1.etbon.eus"
+# Optional: set a stable Referer header for upstream.
+UPSTREAM_REFERER = "https://etbon.eus/"
+# Optional CORS override (default: "*")
+CORS_ORIGIN = "*"

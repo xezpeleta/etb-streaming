@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="eu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ETB1 - Muga Gabe</title>
+    <meta name="description" content="ETB1 live streaming player with Chromecast support." />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+    <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <h1>ETB1 ON</h1>
+        <nav class="source-switch" aria-label="Streaming source">
+          <button type="button" class="source-btn" data-source="etb1on">ETB1 ON</button>
+          <button type="button" class="source-btn" data-source="etb1on-tdt">ETB1 ON TDT</button>
+        </nav>
+        <div class="actions">
+          <google-cast-launcher id="castButton" class="cast-btn"></google-cast-launcher>
+        </div>
+      </header>
+
+      <section class="player-wrap">
+        <video id="video" controls autoplay playsinline></video>
+        <div id="status" class="status">Kargatzen...</div>
+      </section>
+    </main>
+  </body>
+</html>
