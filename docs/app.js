@@ -18,6 +18,7 @@ const castButton = document.getElementById("castButton");
 let hls;
 let currentSource = resolveInitialSource();
 let castInitialized = false;
+let castUnavailable = false;
 
 boot();
 
@@ -127,6 +128,16 @@ function resolveInitialSource() {
 }
 
 function setupCast() {
+  castButton.addEventListener("click", () => {
+    if (castInitialized) {
+      window.cast.framework.CastContext.getInstance().requestSession();
+    } else if (castUnavailable) {
+      setStatus("Chromecast ez dago erabilgarri (adblokeatzailea?)", "warn");
+    } else {
+      setStatus("Chromecast kargatzen...", "warn");
+    }
+  });
+
   const init = () => {
     if (castInitialized || !window.cast?.framework || !window.chrome?.cast) {
       return;
@@ -143,8 +154,12 @@ function setupCast() {
     castContext.addEventListener(
       window.cast.framework.CastContextEventType.SESSION_STATE_CHANGED,
       (event) => {
-        if (event.sessionState === window.cast.framework.SessionState.SESSION_STARTED) {
+        const SessionState = window.cast.framework.SessionState;
+        if (event.sessionState === SessionState.SESSION_STARTED) {
+          castButton.classList.add("connected");
           castCurrentSource();
+        } else if (event.sessionState === SessionState.SESSION_ENDED) {
+          castButton.classList.remove("connected");
         }
       }
     );
@@ -156,9 +171,22 @@ function setupCast() {
   }
 
   window.__onGCastApiAvailable = (available) => {
-    if (!available) return;
-    init();
+    if (available) {
+      init();
+    } else {
+      castUnavailable = true;
+      castButton.title = "Chromecast ez dago erabilgarri nabigatzaile honetan";
+    }
   };
+
+  // If the SDK is blocked (ad blocker) or never loads, flag it so clicks
+  // give useful feedback instead of silently doing nothing.
+  setTimeout(() => {
+    if (!castInitialized) {
+      castUnavailable = true;
+      castButton.title = "Chromecast ez dago erabilgarri (adblokeatzailea?)";
+    }
+  }, 4000);
 }
 
 function castCurrentSource() {

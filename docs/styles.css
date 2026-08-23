@@ -75,14 +75,32 @@ body {
 
 .cast-btn {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 34px;
   height: 34px;
   border-radius: 999px;
   padding: 6px;
   background: rgb(255 255 255 / 8%);
   border: 1px solid rgb(255 255 255 / 24%);
-  --connected-color: #4ec4ff;
-  --disconnected-color: #eef4ff;
+  color: var(--text);
+  cursor: pointer;
+  appearance: none;
+}
+
+.cast-btn svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.cast-btn:hover {
+  border-color: rgb(255 255 255 / 35%);
+}
+
+.cast-btn.connected {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .player-wrap {
